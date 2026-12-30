@@ -456,13 +456,13 @@ input,button,select,textarea{font-family:inherit}
 #matchCanvas{display:block;width:100%;height:auto;aspect-ratio:1090/720;border-radius:10px;background:#14321f}
 /* Broadcast studio: RTL team/score alignment is explicit, never inferred from digits. */
 #matchOverlay{background:radial-gradient(ellipse at 50% 15%,#183d4438,transparent 65%),#080f17;padding:28px clamp(12px,3vw,48px) 50px}
-.matchInner{max-width:1460px;width:100%;margin:auto}
-.matchTopline{display:flex;align-items:center;justify-content:space-between;margin:0 4px 22px}
+.matchInner{max-width:1120px;width:100%;margin:auto}
+.matchTopline{display:flex;align-items:center;justify-content:space-between;margin:0 4px 14px}
 .eyebrow{font:700 10px/1.7 Tahoma,sans-serif;letter-spacing:2.5px;color:#7cabae;direction:ltr;display:block}
 .matchTopline h2{font-size:23px;font-weight:900;margin-top:4px}
 .livePill{border:1px solid #4adcb438;color:#8eebca;background:#31cf9810;border-radius:99px;padding:8px 14px;font-size:11px;display:flex;align-items:center;gap:7px}
 .livePill i,.liveDot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#54e8b7;box-shadow:0 0 9px #4ee6b65c}
-.scoreboard{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);direction:rtl;gap:24px;align-items:center;border:1px solid #a8c7d422;background:linear-gradient(110deg,#142231,#0d1824 45%,#142231);border-radius:20px;padding:20px 32px;margin-bottom:18px;position:relative;overflow:hidden}
+.scoreboard{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);direction:rtl;gap:24px;align-items:center;border:1px solid #a8c7d422;background:linear-gradient(110deg,#142231,#0d1824 45%,#142231);border-radius:16px;padding:12px 24px;margin-bottom:12px;position:relative;overflow:hidden}
 .scoreboard::after{content:'';position:absolute;bottom:0;left:30%;right:30%;height:2px;background:linear-gradient(90deg,transparent,#70edc3,transparent)}
 .sbTeam{display:flex;align-items:center;justify-content:center;gap:18px;min-width:0;text-align:right}
 .sbTeam:last-child{flex-direction:row-reverse;text-align:left}
@@ -475,21 +475,21 @@ input,button,select,textarea{font-family:inherit}
 .scoreSeparator{color:#638090;font-size:.65em;font-weight:400;transform:translateY(-2px)}
 .scoreMeta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;font-size:10px;color:#8399ac;line-height:1.5}
 .sbMin{font-size:12px;padding:3px 9px;border:1px solid #77edc333;border-radius:5px;background:#1ed19a10;color:#82f0ca}
-.stadiumToolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 2px 10px;font-size:12px;color:#d2dfe9}
+.stadiumToolbar{width:min(100%,940px,calc((100svh - 250px)*1.6));margin-inline:auto!important;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 2px 10px;font-size:12px;color:#d2dfe9}
 .stadiumToolbar>div{display:flex;align-items:center;gap:10px;min-width:0}.stadiumMeta{color:#7e97aa;font-size:11px;border-right:1px solid #fff2;padding-right:12px}
 .viewControls{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .viewBtn{background:#111f2d;border:1px solid #a8c7d426;border-radius:8px;padding:8px 11px;color:#afc6d6;font-size:11px;min-height:36px;transition:background .2s,border-color .2s}
 .viewBtn:hover,.viewBtn[aria-pressed="true"]{background:#1b3b43;border-color:#62d9c178;color:#d5fff3}
 #matchOverlay button:focus-visible,#matchOverlay select:focus-visible{outline:2px solid #6eebc4;outline-offset:3px}
-#stadiumFrame.stadiumFrame{padding:0;border:1px solid #9bb5c82e;border-radius:16px;background:#0a151e;box-shadow:0 18px 65px #0007;isolation:isolate}
+#stadiumFrame.stadiumFrame{width:min(100%,940px,calc((100svh - 250px)*1.6));margin-inline:auto;padding:0;border:1px solid #9bb5c82e;border-radius:16px;background:#0a151e;box-shadow:0 18px 65px #0007;isolation:isolate}
 #stadiumFrame::before{display:none}.stadiumViewport{width:100%;direction:ltr;overflow:auto;scrollbar-width:thin;position:relative}
 #matchCanvas{width:100%;height:auto;aspect-ratio:16/10;display:block;border-radius:0;background:#10232a;max-width:none}
 .stadiumViewport.zoomed #matchCanvas{width:145%}
 .stadiumCaption{position:absolute;bottom:10px;left:18px;right:18px;display:flex;justify-content:space-between;pointer-events:none;font-size:9px;color:#d5e8f0a8;letter-spacing:.7px;text-shadow:0 1px 5px #000}
 #stadiumFrame .bigScreen{top:8px;direction:rtl;display:none;background:#081822e6;border-color:#69d9b64a;color:#b5fce5;font-size:11px;box-shadow:none}
-.stadiumFooter{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:12px}
+.stadiumFooter{width:min(100%,940px,calc((100svh - 250px)*1.6));margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:12px}
 .teamKey{display:flex;align-items:center;gap:9px;color:#c3d5df}.teamKey>span{font-size:20px;color:#879db0;line-height:1}.kitDot{width:9px;height:9px;border-radius:3px;display:inline-block}.myKit{background:#ffd23f;box-shadow:0 0 12px #ffd23f25}.oppKit{background:#e8453c;box-shadow:0 0 12px #e8453c25}.stadiumHint{font-size:10px;color:#667f92}
-.broadcastControls{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:18px 0 26px;padding:14px 16px;border:1px solid #a8c7d41c;background:#101d29;border-radius:13px}
+.broadcastControls{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:14px 0 20px;padding:11px 14px;border:1px solid #a8c7d41c;background:#101d29;border-radius:13px}
 .speedRow{margin:0;gap:10px}.speedRow .btn,.matchActions .btn{font-size:12px;padding:9px 16px;border-radius:8px;min-height:38px}.speedGroup{display:flex;direction:ltr;padding:3px;background:#08121e;border-radius:8px;gap:2px}.speedGroup .speedBtn{border:0;border-radius:5px;background:transparent;margin:0;padding:7px 12px;font-size:11px;color:#8babb9;min-height:30px}.speedGroup .speedBtn.on{background:#24493f;color:#9ef9d5}
 .matchActions{display:flex;gap:8px}.matchActions .btnGhost{color:#91a8b9;background:transparent}.matchGrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:20px;align-items:start}
 .managerConsole,.matchInsights{border:1px solid #a8c7d41f;background:#101c28;border-radius:18px;padding:24px;min-width:0}.consoleHeading{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:24px}.consoleHeading h3,.insightHeading h3{margin:5px 0 7px;font-size:21px}.consoleHeading p{font-size:11px;color:#7893a6}.consoleHeading img{width:116px;height:74px;border-radius:9px;object-fit:cover;border:1px solid #97b6c62b}.controlLabel{font-size:11px;color:#94afbf;margin-bottom:10px}
@@ -499,13 +499,32 @@ input,button,select,textarea{font-family:inherit}
 .matchInsights .matchStatsBar{background:transparent;padding:0!important;border:0;border-radius:0;box-shadow:none;margin:18px 0 22px!important}.matchInsights .msRow{display:flex;flex-wrap:wrap;font-size:11px;margin-bottom:14px;gap:9px;color:#9fb7c6}.matchInsights .msLbl{width:150px!important;font-size:11px;flex-shrink:0}.matchInsights .msVal{font-size:12px;font-weight:700;color:#e4f2fb}.matchInsights .msRow .muted{font-size:10px!important}.matchInsights .barTrack{min-width:70px;background:#07111e}.matchInsights .barFill{background:linear-gradient(90deg,#43b6a0,#92e7c7)}.commHead{display:flex;align-items:center;gap:8px;border-top:1px solid #c5d9e31a;padding-top:20px;font-size:12px;color:#c9dde9}.commentary{background:#0b1723;border:1px solid #a4bfcc17;border-radius:10px;font-size:11px;height:300px;padding:10px}.commItem{padding:10px;font-size:11px;color:#a4bbc9;background:#132331}.commItem.goal{border-color:#5bd5ab3d;background:#2aa88012;color:#c7f5dc}.commItem .cm{color:#73c5b4;font-size:10px}
 .goalCelebration{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);width:min(380px,75%);padding:24px 20px;text-align:center;border:1px solid #ffe28a80;border-radius:16px;background:linear-gradient(130deg,#0b202aee,#162d24f2);box-shadow:0 18px 80px #000a;color:#ffdf79;pointer-events:none;animation:goalArrival .4s ease-out}.goalCelebration.opponent{border-color:#ffb09c80;color:#ffc5b8;background:linear-gradient(130deg,#22151fef,#38212af2)}.goalCelebration strong{display:block;font-size:clamp(17px,2.6vw,32px);margin:8px 0}.goalCelebration>span:last-child{font-size:12px;color:#effaf4}.goalEyebrow{font-size:12px;font-weight:bold;letter-spacing:5px}.sbScore.scorePop{animation:scorePop .7s ease}
 @keyframes goalArrival{from{opacity:0;transform:translate(-50%,-40%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-#matchOverlay.focusMode .matchGrid,#matchOverlay.focusMode .matchTopline,#matchOverlay.focusMode .stadiumHint{display:none}#matchOverlay.focusMode .matchInner{max-width:1600px}#matchOverlay.focusMode .scoreboard{padding:10px 24px}#matchOverlay.focusMode .stadiumToolbar{margin-top:8px}#matchOverlay.focusMode #matchCanvas{max-height:76vh;object-fit:contain}#matchOverlay.focusMode .broadcastControls{margin-bottom:0}
+#matchOverlay.focusMode .matchGrid,#matchOverlay.focusMode .matchTopline,#matchOverlay.focusMode .stadiumHint{display:none}#matchOverlay.focusMode .matchInner{max-width:1120px}#matchOverlay.focusMode .scoreboard{padding:10px 24px}#matchOverlay.focusMode .stadiumToolbar{margin-top:8px}#matchOverlay.focusMode #matchCanvas{max-height:76vh;object-fit:contain}#matchOverlay.focusMode .broadcastControls{margin-bottom:0}
 /* Every management section has a local, relevant photographic header. */
 .sectionVisual{isolation:isolate;position:relative;display:flex;align-items:center;min-height:186px;border-radius:18px;overflow:hidden;margin-bottom:22px;padding:28px 30px;border:1px solid #8bb3b92d;background:#0d202a}.sectionVisual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;z-index:-2}.sectionVisual::after{content:'';position:absolute;inset:0;background:linear-gradient(270deg,#07151ef5 0%,#0a1b23d4 35%,#0b17254a 80%);z-index:-1}.sectionVisual h3{font-size:clamp(21px,2.4vw,32px);margin:5px 0 10px;font-weight:900}.sectionVisual p{font-size:12px;line-height:1.9;color:#a4c1ca;max-width:420px}.sectionVisual .visualTag{position:absolute;left:20px;bottom:16px;font-size:9px;letter-spacing:2px;color:#c9e1e2;direction:ltr}.sectionVisual .eyebrow{color:#85d9be}.sectionVisual.trophyVisual img{object-position:center 40%}.sectionVisual.stadiumVisual img{object-position:center 60%}.trainingVisual{width:100%;height:136px;object-fit:cover;border-radius:12px;margin-bottom:14px}.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:42px 18px;background:#08191d;border:1px solid #8cb5ba24}.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(#03121ae8,#05181bd9),url('assets/images/stadium-aerial.jpg') center/cover;z-index:-1}
-@media(min-width:1700px){.matchInner{max-width:1540px}}
+@media(min-width:1700px){.matchInner{max-width:1120px}}
 @media(max-width:960px){.matchGrid{grid-template-columns:1fr}.subCols{grid-template-columns:1fr 1fr}.stadiumToolbar{flex-wrap:wrap}.stadiumToolbar .viewControls{margin-right:auto}.scoreboard{padding:18px;gap:14px}.sbTeam{gap:10px}.sbTeam svg,.sbTeam img{width:48px;height:48px}.scoreCenter{min-width:160px}.scoreMeta{flex-direction:column;gap:5px}.stadiumHint{display:none}.broadcastControls{flex-wrap:wrap}.matchInsights .msLbl{width:150px!important}.sectionVisual{min-height:162px}}
 @media(max-width:560px){#matchOverlay{padding:14px 10px 35px}.matchTopline{margin-bottom:14px}.matchTopline h2{font-size:18px}.eyebrow{font-size:8px;letter-spacing:2px}.livePill{padding:7px 10px;font-size:10px}.scoreboard{padding:15px 9px;gap:8px;border-radius:13px;grid-template-columns:minmax(0,1fr) 98px minmax(0,1fr)}.sbTeam,.sbTeam:last-child{flex-direction:column;text-align:center;gap:4px}.sbTeam svg,.sbTeam img{width:40px;height:40px}.sbTeam .nm{font-size:12px}.teamVenue{font-size:9px}.scoreCenter{min-width:0}.sbScore{font-size:35px;gap:7px}.sbScore b{min-width:28px}.scoreMeta{font-size:8px}.sbMin{font-size:11px}.stadiumToolbar{font-size:11px;gap:10px}.stadiumToolbar>div:first-child{width:100%}.stadiumToolbar .viewControls{width:100%;justify-content:space-between}.viewControls .viewBtn{flex:1;padding:8px 6px;font-size:10px}.stadiumMeta{margin-right:auto}#stadiumFrame.stadiumFrame{border-radius:10px}.stadiumCaption{font-size:7px;bottom:5px;left:8px;right:8px}.stadiumFooter{font-size:10px;gap:5px}.teamKey{gap:6px}.teamKey>span{font-size:17px}.broadcastControls{padding:11px 9px;gap:10px;border-radius:10px}.speedRow{gap:6px;width:100%;justify-content:space-between}.speedRow .btn{font-size:10px;padding:8px 11px}.speedGroup .speedBtn{padding:7px 9px;font-size:10px}.speedRow .viewBtn{font-size:9px;padding:7px}.matchActions{width:100%;justify-content:flex-end}.matchActions .btn{padding:8px 13px;font-size:11px}.managerConsole,.matchInsights{padding:17px 14px;border-radius:13px}.consoleHeading h3,.insightHeading h3{font-size:18px}.consoleHeading img{width:85px;height:65px}.consoleHeading p{font-size:10px}.mentalBtn.mental5{padding:12px 5px!important;gap:7px}.mentalBtn>b{font-size:12px}.mentalBtn>small{font-size:8px}#matchOverlay .tacControls{gap:9px}#matchOverlay .tacControls label{min-width:calc(50% - 9px)}#matchOverlay .tacControls label:last-child{flex-basis:100%}.subCard .sFit{display:none}.subCard .mFace{width:28px;height:28px}.subCard .sn{font-size:10px}.subCols{gap:8px}.shirtBadge{font-size:9px;padding:0 3px;min-width:17px}.subHeading>span{font-size:9px}.sectionVisual{min-height:154px;padding:22px 18px;border-radius:13px}.sectionVisual p{font-size:11px;max-width:260px}.sectionVisual .visualTag{font-size:7px;left:12px;bottom:10px}.goalCelebration{padding:15px 12px}.goalCelebration>span:last-child{font-size:10px}.goalEyebrow{font-size:9px}}
 @media(prefers-reduced-motion:reduce){#matchOverlay *,#matchOverlay *::before,#matchOverlay *::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+
+/* A compact, bounded match report with one explicit route back to the dashboard. */
+#matchOverlay.isFinished button,#matchOverlay.isFinished select{opacity:.42;cursor:not-allowed;pointer-events:none}
+#matchOverlay.isFinished .subCard{cursor:default;pointer-events:none}
+#fullTimeModal{width:min(840px,calc(100vw - 28px));max-height:90vh;max-height:90dvh;margin:auto;padding:0;border:1px solid #6cbfa64d;border-radius:20px;background:#101d29;color:#e6f1f7;box-shadow:0 28px 110px #000a;overflow:hidden}
+#fullTimeModal[open]{display:flex;flex-direction:column}
+#fullTimeModal::backdrop{background:#020910d9;backdrop-filter:blur(5px)}
+.fullTimeHeader{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;border-bottom:1px solid #afc9d520;flex-shrink:0;background:linear-gradient(120deg,#172f35,#11202d)}
+.fullTimeHeader h2{font-size:22px;margin:5px 0 7px;outline:none}.fullTimeHeader p{font-size:11px;line-height:1.8;color:#93afbd}
+.fullTimeOutcome{font-size:13px;padding:9px 14px;border-radius:9px;border:1px solid #83d7b842;background:#39b58912;white-space:nowrap;color:#b0f0d5}.fullTimeOutcome[data-result="loss"]{color:#ffd0c5;border-color:#eab1a436;background:#e0604612}
+.fullTimeBody{padding:22px 26px;overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1}
+#fullTimeBox{margin:0;border:0;border-radius:0;background:none;box-shadow:none;padding:0;font-size:13px}
+#fullTimeBox .ftGrid{gap:10px}#fullTimeBox .ftStat{background:#0a1622;border-color:#8daebc25;padding:12px;border-radius:10px}#fullTimeBox .ftStat .v{font-size:19px}
+.fullTimeScore{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);align-items:center;direction:rtl;gap:12px;text-align:center;margin:18px 0;padding:16px 12px;background:#0a1723;border:1px solid #a2bdcc24;border-radius:12px;font-size:14px}.fullTimeScore bdi{font-size:30px;font-weight:bold;color:#e3fff4;direction:ltr;unicode-bidi:isolate}.fullTimeScore>span:nth-child(3){color:#7293a4}
+.fullTimeColumns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.fullTimeFooter{display:flex;flex-direction:column;gap:10px;padding:14px 26px 20px;border-top:1px solid #aec9d320;background:#101e2c;flex-shrink:0}.fullTimeFooter>span{font-size:10px;color:#86a699;text-align:center}.fullTimeFooter .btn{width:100%;font-size:14px;border-radius:10px;padding:13px;box-shadow:none;min-height:44px}
+@media(max-width:960px){#stadiumFrame.stadiumFrame,.stadiumToolbar,.stadiumFooter{width:100%;max-width:820px}}
+@media(max-width:560px){#fullTimeModal{width:calc(100vw - 18px);max-height:94vh;max-height:94dvh;border-radius:14px}.fullTimeHeader{padding:16px 14px;gap:8px}.fullTimeHeader h2{font-size:17px}.fullTimeHeader p{font-size:10px}.fullTimeOutcome{font-size:11px;padding:7px 9px}.fullTimeBody{padding:15px 12px}.fullTimeFooter{padding:12px 14px 16px}.fullTimeFooter .btn{font-size:13px}.fullTimeScore{gap:7px;font-size:11px;padding:12px 8px}.fullTimeScore bdi{font-size:26px}.fullTimeColumns{grid-template-columns:1fr}#fullTimeBox .ftGrid{grid-template-columns:1fr 1fr;gap:8px}#fullTimeBox .ftStat{padding:10px 8px}#fullTimeBox .ftStat .v{font-size:17px}#fullTimeBox .ftStat>span:first-child{font-size:10px!important}}
 
 </style>
 </head>
@@ -837,7 +856,7 @@ input,button,select,textarea{font-family:inherit}
     <div class="stadiumFooter"><span class="teamKey"><i class="kitDot myKit"></i><b id="engineMyTeamName">تیم تو</b><span id="myAttackDirection" dir="ltr">→</span></span><span class="stadiumHint">شمارهٔ پیراهن واقعی · نمای زنده از بالا</span><span class="teamKey"><i class="kitDot oppKit"></i><b id="engineOppTeamName">حریف</b><span id="oppAttackDirection" dir="ltr">←</span></span></div>
     <div class="broadcastControls">
       <div class="speedRow"><button class="btn btnGhost" id="pauseBtn" onclick="togglePause()">⏸ مکث</button><div class="speedGroup" aria-label="سرعت پخش"><button class="speedBtn on" data-speed="1" onclick="setSpeed(1)">۱×</button><button class="speedBtn" data-speed="2" onclick="setSpeed(2)">۲×</button><button class="speedBtn" data-speed="4" onclick="setSpeed(4)">۴×</button><button class="speedBtn" data-speed="8" onclick="setSpeed(8)">۸×</button></div><button class="viewBtn" id="soundBtn" onclick="toggleSound(this)">🔊 صدا روشن</button></div>
-      <div class="matchActions"><button class="btn btnGhost" id="skipBtn" onclick="skipMatch()">⏩ تا سوت پایان</button><button class="btn btnGreen hidden" id="endMatchBtn" onclick="closeMatch()">ادامه و مشاهدهٔ نتیجه ←</button></div>
+      <div class="matchActions"><button class="btn btnGhost" id="skipBtn" onclick="skipMatch()">⏩ تا سوت پایان</button></div>
     </div>
     <div class="matchGrid">
       <div class="managerConsole">
@@ -874,9 +893,16 @@ input,button,select,textarea{font-family:inherit}
         <div class="commHead"><span class="liveDot"></span> گزارش لحظه‌به‌لحظه</div><div class="commentary" id="commentary" role="log" aria-label="رویدادهای مسابقه"></div>
       </div>
     </div>
-    <div id="fullTimeBox" class="card hidden" style="margin-top:20px"></div>
+
   </div>
 </div>
+
+<!-- The report is outside the inert match overlay. Only Continue dismisses it. -->
+<dialog id="fullTimeModal" aria-labelledby="fullTimeTitle" aria-describedby="fullTimeDescription" aria-modal="true">
+  <header class="fullTimeHeader"><div><span class="eyebrow">FULL TIME / MATCH REPORT</span><h2 id="fullTimeTitle" tabindex="-1">سوت پایان مسابقه</h2><p id="fullTimeDescription">مسابقه تمام شد؛ نتیجه و آمار بازی ثبت شدند.</p></div><span id="fullTimeOutcome" class="fullTimeOutcome"></span></header>
+  <div class="fullTimeBody" id="fullTimeBody"><div id="fullTimeBox" class="hidden"></div></div>
+  <footer class="fullTimeFooter"><span>گزارش مسابقه ذخیره شد.</span><button type="button" class="btn btnGreen" id="endMatchBtn" onclick="closeMatch()">ادامه به منوی اصلی ←</button></footer>
+</dialog>
 
 <!-- SEASON END MODAL -->
 <div id="seasonModal" class="modal hidden">
@@ -1827,7 +1853,7 @@ function renderFixtures(){
 let soundOn=true;
 let audioCtx=null;
 function actx(){try{return audioCtx||(audioCtx=new (window.AudioContext||window.webkitAudioContext)())}catch(e){return null}}
-function toggleSound(btn){soundOn=!soundOn;btn.textContent=soundOn?'🔊 صدا روشن':'🔇 بی‌صدا';btn.classList.toggle('on',soundOn);if(soundOn)sndClick()}
+function toggleSound(btn){if(M?.finished)return;soundOn=!soundOn;btn.textContent=soundOn?'🔊 صدا روشن':'🔇 بی‌صدا';btn.classList.toggle('on',soundOn);if(soundOn)sndClick()}
 function beep(freq,dur,type,vol,when){
  if(!soundOn)return;const ac=actx();if(!ac)return;
  try{
@@ -2184,6 +2210,7 @@ function subCardHTML(p,side){
  </div>`;
 }
 function selectSub(side,id){
+ if(!M||M.finished||M.skipMode)return;
  subSel[side]=id;sndClick();renderSubCards();
 }
 function renderSubCards(){
@@ -2195,7 +2222,7 @@ function renderSubCards(){
  const btn=$('applySubBtn');
  if(btn){
    const ok=subSel.out!=null&&subSel.in!=null;
-   btn.disabled=!ok;
+   btn.disabled=!ok||M.finished||M.skipMode||M.subsUsed>=3;
    if(ok){const o=M.myXI.find(p=>p.id===subSel.out);const i2=myTeam().players.find(p=>p.id===subSel.in);btn.textContent=`🔄 انجام تعویض: ${i2?i2.name:''} ← ${o?o.name:''}`}
    else btn.textContent='ابتدا خروجی و ورودی را از کارت‌ها انتخاب کن';
  }
@@ -2468,7 +2495,8 @@ function syncEngine(){
  M.engine.players.forEach(p=>M.ents[p.t?'opp':'me'].push({p:p.record,sentOff:p.off}));
 }
 function openMatch(quick){
- if(M&&!M.finished)return;
+ // Complete the full-time report before another fixture can be opened.
+ if(M)return;
  const fx=cupFxOverride||currentFixture();cupFxOverride=null;
  if(!fx||fx.played){toast('⚠️ مسابقه‌ای برای این هفته نیست');return}
  const me=myTeam(),opp=teamById(fx.home===S.myTeamId?fx.away:fx.home);
@@ -2489,7 +2517,7 @@ function openMatch(quick){
  $('sbAwayCrest').innerHTML=crestSVG(a,52);$('sbAwayName').textContent=a.name;
  $('sbStatus').textContent=fx.cup?CUP_STAGE_NAMES[fx.stage]:('لیگ برتر ایران ـ هفتهٔ '+fa(S.week));
  $('commentary').textContent='';$('fullTimeBox').classList.add('hidden');
- $('endMatchBtn').classList.add('hidden');$('skipBtn').classList.remove('hidden');$('skipBtn').disabled=false;
+ setMatchControlsLocked(false);$('skipBtn').classList.remove('hidden');$('skipBtn').disabled=false;
  $('pauseBtn').textContent='⏸️ مکث';
  document.querySelectorAll('[data-speed]').forEach(b=>b.classList.toggle('on',+b.dataset.speed===1));
  $('liveFormationSel').innerHTML=Object.keys(FORMATIONS).map(f=>`<option value="${f}" ${f===S.tactic?'selected':''}>${fa(f)}</option>`).join('');
@@ -2593,19 +2621,21 @@ function applySub(){
 }
 // Broadcast-only controls never reset or alter the match simulation.
 function toggleStadiumFocus(){
+ if(!M||M.finished)return;
  const overlay=$('matchOverlay'),on=overlay.classList.toggle('focusMode');
  $('stadiumFocusBtn').setAttribute('aria-pressed',String(on));
  $('stadiumFocusBtn').textContent=on?'⛶ بازگشت به مدیریت':'⛶ نمای سینمایی';
  overlay.scrollTo({top:0,behavior:'smooth'});
 }
 function togglePitchZoom(){
+ if(!M||M.finished)return;
  const viewport=$('stadiumViewport'),on=viewport.classList.toggle('zoomed');
  $('pitchZoomBtn').setAttribute('aria-pressed',String(on));
  $('pitchZoomBtn').textContent=on?'⊖ نمای کامل':'⊕ بزرگ‌نمایی';
  requestAnimationFrame(()=>{viewport.scrollLeft=(viewport.scrollWidth-viewport.clientWidth)/2;if(M?.engine)M.engine.draw()});
 }
 function togglePlayerNames(btn){
- if(!M)return;M.showNames=!M.showNames;btn.setAttribute('aria-pressed',String(M.showNames));M.engine.draw();
+ if(!M||M.finished)return;M.showNames=!M.showNames;btn.setAttribute('aria-pressed',String(M.showNames));M.engine.draw();
 }
 function showGoalCelebration(t,scorer,own){
  if(!M||M.skipMode)return;
@@ -2673,6 +2703,25 @@ function updateScoreboard(){
 }
 
 function fmtMin(min){return min>90?('۹۰+'+fa(min-90)):fa(min)}
+function setMatchControlsLocked(locked){
+ const overlay=$('matchOverlay');
+ overlay.inert=locked;overlay.classList.toggle('isFinished',locked);
+ overlay.setAttribute('aria-disabled',String(locked));
+ overlay.querySelectorAll('button,select,input').forEach(el=>el.disabled=locked);
+ const pill=overlay.querySelector('.livePill');
+ if(pill)pill.innerHTML=locked?'پایان مسابقه':'<i></i> پخش زنده';
+}
+function openFullTimeReport(result){
+ if(!M||!M.finished)return;
+ setMatchControlsLocked(true);
+ const dialog=$('fullTimeModal'),outcome=$('fullTimeOutcome');
+ outcome.textContent=result==='win'?'🏆 پیروزی':result==='loss'?'پایان بازی · شکست':'🤝 مساوی';
+ outcome.dataset.result=result;
+ if(!dialog.open)dialog.showModal();
+ $('fullTimeBody').scrollTop=0;
+ $('fullTimeTitle').focus({preventScroll:true});
+}
+
 function showFullTimeStats(fx,gate,wages,myRes,fansBefore){
  const box=$('fullTimeBox');if(!box||!M)return;
  const h=teamById(fx.home),a=teamById(fx.away);
@@ -2691,7 +2740,8 @@ function showFullTimeStats(fx,gate,wages,myRes,fansBefore){
  const resTxt=myRes==='win'?'🏆 برد':myRes==='loss'?'😔 باخت':'🤝 مساوی';
  box.innerHTML=`
   <h3 style="margin-bottom:6px">📊 گزارش کامل مسابقه ـ ${resTxt}</h3>
-  <p class="muted" style="font-size:13px;line-height:1.9;margin-bottom:12px">${h.name} <b style="color:#fff">${fa(fx.hg)} ـ ${fa(fx.ag)}</b> ${a.name} | ${motm?`⭐ بهترین بازیکن زمین: <b class="gold">${motm.p.name}</b> (${M.myXI.includes(motm.p)?myTeam().name:opp.name})`:''}</p>
+  <div class="fullTimeScore" aria-label="نتیجه نهایی میزبان و میهمان"><strong>${h.name}</strong><bdi>${fa(fx.hg)}</bdi><span>:</span><bdi>${fa(fx.ag)}</bdi><strong>${a.name}</strong></div>
+  <p class="muted" style="font-size:12px;line-height:1.9;margin-bottom:14px">${motm?`⭐ بهترین بازیکن زمین: <b class="gold">${motm.p.name}</b> (${M.myXI.includes(motm.p)?myTeam().name:opp.name})`:''}</p>
   <div class="ftGrid">
     <div class="ftStat"><span class="muted" style="font-size:12px;display:block">🎛️ مالکیت توپ (تو ـ حریف)</span><span class="v">${fa(pm)}٪ ـ ${fa(100-pm)}٪</span></div>
     <div class="ftStat"><span class="muted" style="font-size:12px;display:block">🎯 شوت‌ها (تو ـ حریف)</span><span class="v">${fa(st.shotsMe)} ـ ${fa(st.shotsOpp)}</span><div class="muted" style="font-size:12px;margin-top:3px">در چارچوب: ${fa(st.onMe)} ـ ${fa(st.onOp)}</div></div>
@@ -2704,18 +2754,18 @@ function showFullTimeStats(fx,gate,wages,myRes,fansBefore){
   </div>
   <h4 style="margin:16px 0 8px">⚽ گل‌ها و پاس‌گل‌ها</h4>
   ${evList}
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px">
+  <div class="fullTimeColumns">
     <div><h4 style="margin-bottom:6px">🟨🟥 کارت‌های بازی</h4>${cardList}</div>
     <div><h4 style="margin-bottom:6px">🔄 تعویض‌ها</h4>${subList}</div>
   </div>
   <h4 style="margin:16px 0 8px">⭐ امتیاز بازیکنان این بازی</h4>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+  <div class="fullTimeColumns">
     <div style="background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:13px;padding:11px 13px"><b style="font-size:13px">${myTeam().name}</b>${rateList(M.myXI)}</div>
     <div style="background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:13px;padding:11px 13px"><b style="font-size:13px">${opp.name}</b>${rateList(M.opXI)}</div>
   </div>
   <p class="muted" style="font-size:12.5px;margin-top:12px">سیستم نهایی تیم تو: ${fa(S.tactic)} | گزارش این بازی در بخش «برنامه مسابقات» ذخیره شد.</p>`;
  box.classList.remove('hidden');
- setTimeout(()=>{try{box.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},250);
+ openFullTimeReport(myRes);
 }
 
 function generateRoundNews(round){
@@ -2746,7 +2796,7 @@ function generateRoundNews(round){
 function finishMatch(){
  if(!M||M.finished)return;
  clearTimeout(M.goalTimeout);$('goalCelebration').classList.add('hidden');
- M.finished=true;clearInterval(M.timer);clearInterval(M.uiTimer);cancelAnimationFrame(M.rafId);M.rafRunning=false;
+ M.finished=true;M.paused=true;clearPreMatch();clearTimeout(M.skipTimer);setMatchControlsLocked(true);clearInterval(M.timer);clearInterval(M.uiTimer);cancelAnimationFrame(M.rafId);M.rafRunning=false;
  const fx=M.fx;
  fx.hg=M.homeIsMe?M.myGoals:M.opGoals;
  fx.ag=M.homeIsMe?M.opGoals:M.myGoals;
@@ -2783,7 +2833,6 @@ function finishMatch(){
    S.teams.forEach(t=>t.players.forEach(p=>p.fitness=clamp(p.fitness+12+(t.id===S.myTeamId?(((S.facilities||{}).medical||1)-1)*5:0),0,100)));
    $('sbStatus').textContent='🏁 پایان بازی جام';
    $('skipBtn').classList.add('hidden');
-   const ebC=$('endMatchBtn');ebC.classList.remove('hidden');ebC.textContent='✅ ادامه';
    updateClockDisplay();updateScoreboard();
    addComm(`🔔 سوت پایان جام! ${myTeam().name} ${fa(M.myGoals)} ـ ${fa(M.opGoals)} ${oppNameC}${pensTxt}`,null,90);
    if(myResC==='win')confettiBurst(110);
@@ -2820,8 +2869,6 @@ function finishMatch(){
  // UI
  $('sbStatus').textContent='🏁 پایان بازی';
  $('skipBtn').classList.add('hidden');
- const eb=$('endMatchBtn');eb.classList.remove('hidden');
- eb.textContent=S.week>=totalRounds()?'🏆 مشاهدهٔ پایان فصل':'✅ ادامه و مشاهدهٔ جدول';
  if(!M.quick){
    updateClockDisplay();
    updateScoreboard();
@@ -2877,13 +2924,17 @@ function simulateOtherFixtures(round){
  });
 }
 function closeMatch(){
+ if(!M||!M.finished)return;
+ if($('fullTimeModal').open)$('fullTimeModal').close();
+ setMatchControlsLocked(false);
  if(M){clearTimeout(M.goalTimeout);clearTimeout(M.skipTimer)}
  $('goalCelebration').classList.add('hidden');
  $('matchOverlay').classList.add('hidden');
  document.body.style.overflow='';
  const wasLastWeek=S.week>=totalRounds();
  const wasCup=M&&M.fx&&M.fx.cup;
- M=null;
+ M=null;showSection('dashboard');
+ const menuBtn=document.querySelector('.navBtn[data-sec="dashboard"]');if(menuBtn)menuBtn.focus({preventScroll:true});
  if(wasCup){renderAll();toast('🏆 بازی جام تموم شد؛ برگرد و بازی لیگت رو ادامه بده');return}
  if(wasLastWeek){
    renderAll();openSeasonEnd();
@@ -2971,7 +3022,8 @@ renderTeamPicker();
    $('continueInfo').textContent=`${t?t.name:'تیم'} ـ هفتهٔ ${fa(Math.min(saved.week||1,(saved.teams?saved.teams.length*2-2:34)))} ـ رتبهٔ لیگ: ${fa(rank)} ـ مدیر: ${saved.manager||''}`;
  }
 })();
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePlayer()});
+$('fullTimeModal').addEventListener('cancel',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fullTimeModal').open)closePlayer()});
 $('managerName').addEventListener('keydown',e=>{if(e.key==='Enter'&&selectedTeamIdx!==null)startNewGame()});
 </script>
 </body>

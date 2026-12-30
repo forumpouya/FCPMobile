@@ -148,3 +148,35 @@ test('formation labels retain their separators when localized to Persian',()=>{
  assert.equal(vm.runInContext("fa('4-2-3-1')",context),'۴-۲-۳-۱');
  assert.equal(vm.runInContext('fa(99)',context),'۹۹');
 });
+
+function fullTimeContext(){
+ const controls=[{disabled:false},{disabled:false},{disabled:false}],classes=new Set();
+ const pill={innerHTML:''},overlay={inert:false,classList:{toggle(name,on){if(on)classes.add(name);else classes.delete(name)}},setAttribute(name,v){this[name]=v},querySelectorAll:()=>controls,querySelector:()=>pill};
+ const nodes={matchOverlay:overlay,endMatchBtn:{disabled:false},fullTimeOutcome:{dataset:{}},fullTimeBody:{scrollTop:25},fullTimeTitle:{focus(){this.focused=true}},fullTimeModal:{open:false,shows:0,showModal(){this.open=true;this.shows++}}};
+ const context=vm.createContext({$:id=>nodes[id],M:{finished:false}});
+ vm.runInContext(script.slice(script.indexOf('function setMatchControlsLocked('),script.indexOf('function showFullTimeStats(')),context);
+ return {context,nodes,controls,classes};
+}
+test('full-time locks all match controls but not the separate Continue button',()=>{
+ const {context,nodes,controls,classes}=fullTimeContext();context.setMatchControlsLocked(true);
+ assert.equal(nodes.matchOverlay.inert,true);assert.ok(controls.every(c=>c.disabled));
+ assert.ok(classes.has('isFinished'));assert.equal(nodes.endMatchBtn.disabled,false);
+ context.setMatchControlsLocked(false);
+ assert.equal(nodes.matchOverlay.inert,false);assert.ok(controls.every(c=>!c.disabled));assert.equal(classes.has('isFinished'),false);
+});
+test('the report opens only for completed fixtures, with focus and no duplicate dialogs',()=>{
+ const {context,nodes}=fullTimeContext();context.openFullTimeReport('win');
+ assert.equal(nodes.fullTimeModal.open,false);
+ context.M.finished=true;context.openFullTimeReport('win');context.openFullTimeReport('win');
+ assert.equal(nodes.fullTimeModal.open,true);assert.equal(nodes.fullTimeModal.shows,1);
+ assert.equal(nodes.fullTimeBody.scrollTop,0);assert.equal(nodes.fullTimeTitle.focused,true);
+ assert.equal(nodes.fullTimeOutcome.dataset.result,'win');
+});
+test('Continue returns to the dashboard and advances a league week only once',()=>{
+ const calls=[],nodes={fullTimeModal:{open:true,close(){this.open=false}},goalCelebration:{classList:{add(){}}},matchOverlay:{classList:{add(){}}}};
+ const context=vm.createContext({M:{finished:true,fx:{cup:false}},S:{week:1,trainingsThisWeek:2},$:id=>nodes[id],clearTimeout(){},setMatchControlsLocked(){},document:{body:{style:{}},querySelector:()=>({focus(){}})},totalRounds:()=>34,showSection:id=>calls.push(id),renderAll:()=>calls.push('render'),addNews(){},toast(){},fa:String});
+ vm.runInContext(script.slice(script.indexOf('function closeMatch('),script.indexOf('function openSeasonEnd(')),context);
+ context.closeMatch();context.closeMatch();
+ assert.equal(context.S.week,2);assert.equal(context.M,null);assert.equal(nodes.fullTimeModal.open,false);
+ assert.deepEqual(calls,['dashboard','render']);
+});
