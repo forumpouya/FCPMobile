@@ -2601,7 +2601,7 @@ function updateBall(dt){
  if(M.ballMode==='carrier'&&M.carrier&&!M.carrier.sentOff){
    const c=M.carrier,att=attDir(c.team);
    const fx=c.dirx!=null?c.dirx:att,fy=c.diry!=null?c.diry:0;
-   b.x=clamp(c.x+fx*2.1,2,98);b.y=clamp(c.y+fy*2.1+Math.sin(M.nowMs/170+c.seed*3)*0.55,2,98);
+   b.x=clamp(c.x+fx*1.05,2,98);b.y=clamp(c.y+fy*1.05+Math.sin(M.nowMs/170+c.seed*3)*0.22,2,98);
  }else if(M.ballMode==='pass'&&M.ballTarget){
    const t=M.ballTarget,dx=t.x-b.x,dy=t.y-b.y,d=Math.hypot(dx,dy),sp=clamp(30+d*1.05,30,95)*pitchFactor()*dt;
    if(d<=Math.max(1.6,sp))ballArrived();
@@ -2713,6 +2713,8 @@ function passBall(fromEnt,forcedEnt,forcedPoint){
    });
  }
  M.stats[side==='me'?'passesMe':'passesOpp']++;
+ // شروع پاس دقیقاً از محل توپِ متصل به پای پاسور؛ جلوگیری از جهش/عقب‌ماندن توپ
+ if(M.ball&&M.carrier===fromEnt){const dx=fromEnt.dirx!=null?fromEnt.dirx:att,dy=fromEnt.diry||0;M.ball.x=clamp(fromEnt.x+dx*1.05,2,98);M.ball.y=clamp(fromEnt.y+dy*1.05,2,98)}
  M.poss=side;M.lastPasser=fromEnt;M.carrier=null;M.ballMode='pass';M.ballTargetEnt=recv;
  const fwd2=att*(recv.x-fromEnt.x);
  M.assistType=null;M.throughFor=null;
