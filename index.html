@@ -525,6 +525,7 @@ input,button,select,textarea{font-family:inherit}
     <button class="navBtn" data-sec="formation" onclick="showSection('formation',this)">📋 ترکیب و تاکتیک</button>
     <button class="navBtn" data-sec="transfers" onclick="showSection('transfers',this)">🔄 بازار نقل‌وانتقالات</button>
     <button class="navBtn" data-sec="shop" onclick="showSection('shop',this)">🛒 فروشگاه و امکانات <span class="navBadge" id="shopBadge"></span></button>
+    <button class="navBtn" data-sec="stadium" onclick="showSection('stadium',this)">🏟️ ورزشگاه و شخصی‌سازی</button>
     <button class="navBtn" data-sec="league" onclick="showSection('league',this)">🏆 جدول لیگ</button>
     <button class="navBtn" data-sec="fixtures" onclick="showSection('fixtures',this)">📅 برنامهٔ مسابقات</button>
     <button class="navBtn" data-sec="career" onclick="showSection('career',this)">👑 کارنامهٔ مربی</button>
@@ -657,6 +658,11 @@ input,button,select,textarea{font-family:inherit}
         <div class="card" style="margin-top:16px"><h3>🧑‍🏫 کادر فنی باشگاه</h3><p class="muted" style="font-size:13px;line-height:1.9;margin-bottom:10px">هر عضو کادر فنی حقوق هفتگی می‌گیرد ولی اثر واقعی دارد: مربی تمرین، تمرین‌ها را قوی‌تر می‌کند؛ بدنساز، ریکاوری را بهتر می‌کند؛ مربی دروازه‌بان‌ها، واکنش گلرها را بالا می‌برد؛ آنالیزور، دفاع تیم را مقابل حریف تقویت می‌کند.</p><div id="staffList"></div></div>
         <div class="card" style="margin-top:16px"><h3>🎓 آکادمی جوانان</h3><div id="youthArea"></div></div>
       </div>
+
+    </section>
+
+    <!-- STADIUM CUSTOMIZATION -->
+    <section id="sec-stadium" class="page">
       <div class="card" style="margin-top:16px">
         <h3>🏟️ ورزشگاه شخصی من</h3>
         <p class="muted" style="font-size:13.5px;line-height:1.9">ورزشگاهت رو اسم‌گذاری کن، تم زمینش رو عوض کن و با آیتم‌های استادیوم ظرفیت و درآمد بازی رو ببر بالا! اینا توی پخش زندهٔ بازی هم دیده می‌شن.</p>
@@ -1175,7 +1181,7 @@ function resetGame(btn){
 }
 
 /* ---------------- NAVIGATION ---------------- */
-const PAGE_TITLES={dashboard:'🏠 داشبورد باشگاه',squad:'🃏 تیم و بازیکنان',formation:'📋 ترکیب و تاکتیک',transfers:'🔄 بازار نقل‌وانتقالات',shop:'🛒 فروشگاه و امکانات',league:'🏆 جدول لیگ برتر',fixtures:'📅 برنامهٔ مسابقات',career:'👑 کارنامهٔ مربی'};
+const PAGE_TITLES={dashboard:'🏠 داشبورد باشگاه',squad:'🃏 تیم و بازیکنان',formation:'📋 ترکیب و تاکتیک',transfers:'🔄 بازار نقل‌وانتقالات',shop:'🛒 فروشگاه و امکانات',stadium:'🏟️ ورزشگاه و شخصی‌سازی',league:'🏆 جدول لیگ برتر',fixtures:'📅 برنامهٔ مسابقات',career:'👑 کارنامهٔ مربی'};
 function showSection(sec,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  $('sec-'+sec).classList.add('active');
@@ -1185,6 +1191,7 @@ function showSection(sec,btn){
  if(sec==='formation')renderFormation();
  if(sec==='transfers')renderMarket();
  if(sec==='shop')renderShop();
+ if(sec==='stadium')renderStadiumCard();
  if(sec==='league')renderLeague();
  if(sec==='fixtures')renderFixtures();
  if(sec==='career')renderCareer();
