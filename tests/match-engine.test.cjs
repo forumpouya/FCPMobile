@@ -13,9 +13,9 @@ function fixture(seed=1,kickoff=0){
  math.random=()=>{value=(Math.imul(value,1664525)+1013904223)>>>0;return value/4294967296};
  const context=vm.createContext({Math:math});
  vm.runInContext(source,context);
- const lineups=[0,1].map(t=>formation.map((_,i)=>({id:t*100+i,name:`Player ${t}-${i}`,rating:75,st:{pac:75,pas:75,sho:75,def:75,dri:75}})));
+ const lineups=[0,1].map(t=>formation.map((_,i)=>({id:t*100+i,num:i===9?99:i+1,name:`Player ${t}-${i}`,rating:75,st:{pac:75,pas:75,sho:75,def:75,dri:75}})));
  const goals=[],cards=[],logs=[],controls={men:0,prs:1,sty:0};
- const drawing=new Proxy({},{get:(_,key)=>key==='canvas'?{}:()=>{},set:()=>true});
+ const drawing=new Proxy({},{get:(_,key)=>key==='createRadialGradient'||key==='createLinearGradient'?()=>({addColorStop(){}}):key==='measureText'?text=>({width:String(text).length*.55}):()=>{},set:()=>true});
  const engine=context.createMatchEngine({canvas:{getContext:()=>drawing},names:['Home','Away'],colors:['#ff0','#f00'],lineups,kickoff,
   formation:()=>formation,controls:id=>controls[id],onGoal:(...args)=>goals.push(args),onCard:(...args)=>cards.push(args),onLog:(...args)=>logs.push(args)});
  return {engine,goals,cards,logs,controls,lineups};
@@ -29,7 +29,7 @@ function run(engine){
 test('the entire application script parses; old gameplay and replay controls are removed',()=>{
  new vm.Script(script);
  assert.doesNotMatch(script,/function (fastSimMinute|engineDecision|buildEnts|processChance|playReplay)\(/);
- assert.match(html,/<canvas id="matchCanvas" width="1090" height="720"/);
+ assert.match(html,/<canvas id="matchCanvas" width="1600" height="1000"/);
  assert.doesNotMatch(html,/<[^>]+id="(matchPitch|replayBtn|hlBtn)"/);
 });
 test('lineups, attributes and kickoff come from the club fixture',()=>{
@@ -37,6 +37,7 @@ test('lineups, attributes and kickoff come from the club fixture',()=>{
  assert.equal(engine.players.length,22);
  assert.equal(engine.players[0].record,lineups[0][0]);
  assert.equal(engine.players[0].pas,.75);
+ assert.equal(engine.players[9].n,99,'use the squad number, not the lineup index');
  assert.equal(engine.state.dead.p.t,1);
  engine.draw();
 });
@@ -44,12 +45,12 @@ test('substitution preserves the on-field player object and ball references',()=
  const {engine}=fixture();
  const player=engine.players[2],x=player.x,y=player.y;
  engine.ball.owner=player;player.from=engine.players[1];player.yc=1;
- const replacement={id:500,rating:88,st:{pac:90,pas:88,sho:85,def:82,dri:87}};
+ const replacement={id:500,num:74,rating:88,st:{pac:90,pas:88,sho:85,def:82,dri:87}};
  assert.equal(engine.substitute(player.record.id,replacement),true);
  assert.equal(engine.ball.owner,player);
  assert.equal(player.record,replacement);
  assert.deepEqual([player.x,player.y],[x,y]);
- assert.equal(player.from,null);assert.equal(player.yc,0);assert.equal(player.pas,.88);
+ assert.equal(player.from,null);assert.equal(player.yc,0);assert.equal(player.pas,.88);assert.equal(player.n,74);
  player.off=true;
  assert.equal(engine.substitute(replacement.id,{id:501}),false);
 });
@@ -111,4 +112,39 @@ test('fixed-step live and skip execution produce identical results',()=>{
  // Like skipMatch(), run the same steps in batches rather than a second simulator.
  while(!b.engine.state.done)for(let i=0;i<1500&&!b.engine.state.done;i++)b.engine.step(.04);
  for(const key of ['score','sh','on','pa','pc','cor','fl','ofs'])assert.deepEqual(Array.from(a.engine.state[key]),Array.from(b.engine.state[key]));
+});
+
+test('wider rendered goals and physical goal detection agree',()=>{
+ const {engine,goals}=fixture();engine.state.dead=null;
+ Object.assign(engine.ball,{x:104.99,y:37.8,z:0,vz:0,vx:30,vy:0,last:engine.players[9],owner:null,shot:engine.players[9]});
+ engine.step(.04);assert.equal(goals.length,1,'a shot inside the enlarged goal counts');
+});
+test('home and away scores bind to separate RTL team-aligned elements',()=>{
+ const nodes=new Map();
+ const get=id=>{if(!nodes.has(id))nodes.set(id,{textContent:'',style:{},setAttribute(k,v){this[k]=v}});return nodes.get(id)};
+ const stats={possSecMe:4,possSecOpp:6,shotsMe:2,shotsOpp:1,onMe:1,onOp:0,cornersMe:0,cornersOpp:0,foulsMe:0,foulsOpp:0,passesMe:2,passesOkMe:1,passesOpp:3,passesOkOpp:2,xgMe:.5,xgOpp:.1,yMe:0,yOp:0,rMe:0,rOp:0,savesMe:0,savesOpp:0};
+ const context=vm.createContext({$:get,document:{getElementById:get},fa:String,clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),teamById:id=>({name:id===1?'Home':'Away'}),fmtClock:()=> '10:00'});
+ vm.runInContext(script.slice(script.indexOf('function updateScoreboard('),script.indexOf('function fmtMin(')),context);
+ for(const homeIsMe of [true,false]){
+  context.M={homeIsMe,myGoals:3,opGoals:1,fx:{home:1,away:2},stats,mom:0};
+  context.updateScoreboard();
+  assert.equal(get('sbHomeGoals').textContent,homeIsMe?'3':'1');
+  assert.equal(get('sbAwayGoals').textContent,homeIsMe?'1':'3');
+  assert.match(get('sbScore')['aria-label'],homeIsMe?/Home 3، Away 1/:/Home 1، Away 3/);
+ }
+});
+test('all management sections include a local photographic header',()=>{
+ for(const id of ['dashboard','squad','formation','career','transfers','shop','league','fixtures']){
+  const section=html.slice(html.indexOf(`id="sec-${id}"`)).split('</section>')[0];
+  const image=section.match(/class="sectionVisual[^]*?<img src="([^"]+)"/);
+  assert.ok(image,`${id} needs its own photographic header`);
+  assert.ok(fs.existsSync(require('node:path').join(__dirname,'..',image[1])));
+ }
+});
+
+test('formation labels retain their separators when localized to Persian',()=>{
+ const declaration=script.match(/^const fa=.*;$/m)[0];
+ const context=vm.createContext({});vm.runInContext(declaration,context);
+ assert.equal(vm.runInContext("fa('4-2-3-1')",context),'۴-۲-۳-۱');
+ assert.equal(vm.runInContext('fa(99)',context),'۹۹');
 });
