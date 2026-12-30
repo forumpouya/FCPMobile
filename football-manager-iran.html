@@ -2200,7 +2200,7 @@ function openMatch(quick){
   mom:0,paused:false,halfPause:false,speed:1,subsUsed:0,matchCards:{},cardEvents:[],subsLog:[],injuries:0,matchPts:{},
   clockSec:0,lastUi:Date.now(),added:rnd(2,4),matchEnd:94,ballX:50,ballY:50,
   suspMe:me.players.filter(p=>p.suspended).map(p=>p.id),suspOpp:opp.players.filter(p=>p.suspended).map(p=>p.id),tokMe:null,tokOp:null,
-  ents:null,ball:{x:50,y:50},ref:null,carrier:null,poss:null,ballMode:'dead',ballTarget:null,ballTargetEnt:null,lastPasser:null,pendingHeader:null,shotInfo:null,
+  ents:null,ball:{x:50,y:50},ref:null,carrier:null,poss:null,ballMode:'dead',ballTarget:null,ballTargetEnt:null,lastPasser:null,passInfo:null,pendingHeader:null,shotInfo:null,
   phase:'kickoff',phaseT:0,decT:0,highlights:false,counterT:0,counterSide:null,snaps:[],clip:null,clipTail:0,clipLabel:'',replaying:false,replayIdx:0,rafRunning:false,skipMode:false,lastEventMin:-9,halfKickDone:false,nowMs:0};
  M.matchEnd=90+M.added;
  _seed=((fx.id+1)*7919+S.week*104729+S.myTeamId*1299709)%2147483647||12345;M.seed=_seed;
@@ -2422,7 +2422,7 @@ function stepMinute(silent){if(silent)fastSimMinute()}
 
 function resetKickoff(kickSide){
  if(!M||!M.ents)return;
- M.phase='kickoff';M.phaseT=0;M.poss=kickSide;M.ballMode='dead';M.shotInfo=null;M.pendingHeader=null;M.ballTargetEnt=null;M.lastPasser=null;M.carrier=null;
+ M.phase='kickoff';M.phaseT=0;M.poss=kickSide;M.ballMode='dead';M.shotInfo=null;M.passInfo=null;M.pendingHeader=null;M.ballTargetEnt=null;M.lastPasser=null;M.carrier=null;
  M.ents.me.forEach(e=>{e.tx=e.hx;e.ty=e.hy});
  M.ents.opp.forEach(e=>{e.tx=e.hx;e.ty=e.hy});
  M.ball.x=50;M.ball.y=50;
@@ -2432,7 +2432,7 @@ function resetKickoff(kickSide){
 }
 function gainPossession(ent,side){
  if(!ent)return;
- M.poss=side;M.carrier=ent;M.ballMode='carrier';M.ballTargetEnt=null;M.pendingHeader=null;M.lastPasser=null;M.phase='play';
+ M.poss=side;M.carrier=ent;M.ballMode='carrier';M.ballTargetEnt=null;M.passInfo=null;M.pendingHeader=null;M.lastPasser=null;M.phase='play';
  M.bigChanceFor=null;M.assistType=null;
  const att=attDir(side);
  const prog=att>0?ent.x-50:50-ent.x;
@@ -2639,31 +2639,45 @@ function passInterceptCheck(){
    }
  }
 }
-function isOffside(recv){
- const att=attDir(recv.team);
- const sorted=entsOf(otherSide(recv.team)).filter(e=>!e.sentOff).slice().sort((a,b)=>(att>0?b.x-a.x:a.x-b.x));
- const line=sorted[1]?sorted[1].x:(sorted[0]?sorted[0].x:50);
- return att>0?recv.x>line+1:recv.x<line-1;
+function isOffside(recv,ballX){
+ if(!recv)return false;
+ const att=attDir(recv.team), defenders=entsOf(otherSide(recv.team)).filter(e=>!e.sentOff);
+ if(!defenders.length)return false;
+ const sorted=defenders.slice().sort((a,b)=>att*(b.x-a.x));
+ const secondLast=sorted[1]||sorted[0], line=att*secondLast.x;
+ const receiverProgress=att*recv.x, ballProgress=att*(ballX==null?M.ball.x:ballX);
+ // Offside requires the receiver to be in the opponents' half and ahead of both ball and second-last opponent.
+ return receiverProgress>50.5&&receiverProgress>ballProgress+0.8&&receiverProgress>line+0.8;
 }
 function ballArrived(){
- const recv=M.ballTargetEnt;
+ const recv=M.ballTargetEnt,info=M.passInfo;M.passInfo=null;
  M.ballMode='dead';
  if(!recv||recv.sentOff){M.ballMode='loose';return}
- const side=recv.team;
- {let _nd=1e9;entsOf(otherSide(side)).forEach(d=>{if(!d.sentOff){const dd=dist2(d,recv);if(dd<_nd)_nd=dd}});
- if(_nd<16&&srandom()<0.3){addComm(`⚠️ ${recv.p.name} زیر فشار توپ رو از دست داد!`,'chance',M.minute);M.ballMode='loose';M.poss=side;M.carrier=null;return}}
+ const side=recv.team,passer=(info&&info.passer)||M.lastPasser;
+ if(info&&info.offside){
+   addComm(`🚩 آفساید! ${recv.p.name} هنگام ارسال پاس جلوتر از توپ و مدافع ماقبل آخر بود.`,'chance',M.minute);
+   M.pendingHeader=null;M.ballTargetEnt=null;stageFreeKick(otherSide(side),{x:recv.x,y:recv.y});return;
+ }
+ let nearest=null,nearestD=1e9;
+ entsOf(otherSide(side)).forEach(d=>{if(!d.sentOff){const dd=dist2(d,recv);if(dd<nearestD){nearestD=dd;nearest=d}}});
+ const pressure=nearest?Math.max(0,1-Math.sqrt(nearestD)/12):0;
+ const passerSkill=passer&&passer.p&&passer.p.st?passer.p.st.pas:68;
+ const distance=info?info.distance:12;
+ const type=info?info.type:'normal';
+ const typePenalty=type==='through'?0.075:type==='switch'?0.035:0;
+ const success=clamp(0.955+(passerSkill-70)*0.0032-distance*0.0022-pressure*0.105-typePenalty,0.58,0.985);
+ if(srandom()>success){
+   addComm(`✂️ پاس ${passer?passer.p.name:'بازیکن'} به مقصد نرسید؛ ${nearest?nearest.p.name+' توپ را قطع کرد':'توپ از کنترل خارج شد'}.`,'chance',M.minute);
+   if(nearest&&nearestD<42){credit(nearest.p,0.45);M.poss=nearest.team}else M.poss=side;
+   M.carrier=null;M.ballMode='loose';M.ballTargetEnt=null;M.pendingHeader=null;M.ball.x=recv.x;M.ball.y=recv.y;return;
+ }
  M.stats[side==='me'?'passesOkMe':'passesOkOpp']++;
- credit(M.lastPasser?M.lastPasser.p:null,0.15);
+ credit(passer?passer.p:null,0.15);
  if(M.pendingHeader){
    const ph=M.pendingHeader;M.pendingHeader=null;
    headerShot(recv,ph.taker,ph.side);return;
  }
- if(M.lastPasser&&srandom()<0.45&&isOffside(recv)){
-   addComm(`🚩 آفساید! ${recv.p.name} در موقعیت آفساید بود؛ بازی با ضربهٔ دروازه ادامه پیدا می‌کنه.`,'chance',M.minute);
-   stageGoalKick(otherSide(side));return;
- }
- const lp=M.lastPasser;
- const wasThrough=(M.throughFor===recv);
+ const lp=passer,wasThrough=(M.throughFor===recv);
  gainPossession(recv,side);
  M.lastPasser=lp;
  if(wasThrough){M.throughFor=null;const dg=attDir(side)>0?100-recv.x:recv.x;if(dg<34){M.bigChanceFor=recv;M.decT=99}}
@@ -2702,9 +2716,11 @@ function passBall(fromEnt,forcedEnt,forcedPoint){
  M.poss=side;M.lastPasser=fromEnt;M.carrier=null;M.ballMode='pass';M.ballTargetEnt=recv;
  const fwd2=att*(recv.x-fromEnt.x);
  M.assistType=null;M.throughFor=null;
- if(fwd2>17&&recv.p.pos==='FW'&&!forcedPoint){M.ballTarget={x:clamp(recv.x+att*6,4,96),y:recv.y};M.assistType='through';M.throughFor=recv;if(Math.random()<0.45)addComm(`🎯 پاس عمقی زیبای ${fromEnt.p.name} به ${recv.p.name}!`,'chance',M.minute)}
+ if(fwd2>17&&recv.p.pos==='FW'&&!forcedPoint){M.ballTarget={x:clamp(recv.x+att*6,4,96),y:recv.y};M.assistType='through';M.throughFor=recv;if(srandom()<0.45)addComm(`🎯 پاس عمقی زیبای ${fromEnt.p.name} به ${recv.p.name}!`,'chance',M.minute)}
  else if(Math.abs(recv.y-fromEnt.y)>40){M.ballTarget={x:recv.x,y:recv.y};M.assistType='switch'}
  else M.ballTarget=forcedPoint||{x:clamp(recv.x+att*2.5,3,97),y:recv.y};
+ const passDistance=Math.hypot(M.ballTarget.x-fromEnt.x,M.ballTarget.y-fromEnt.y);
+ M.passInfo={passer:fromEnt,receiver:recv,distance:passDistance,offside:isOffside(recv,M.ball.x),type:M.assistType||'normal'};
 }
 
 function cross(c){
@@ -3210,8 +3226,12 @@ function fastSimMinute(){
  const opAtt=(M.opStr.effAtt-M.mom*0.10+(M.opTac?M.opTac.mental*2.2:0))*(1-menF*0.14);
  const opDef=(M.opStr.effDef+M.mom*0.08-(M.opTac?M.opTac.mental*1.8:0))*(1-menF*0.10);
  const homeBonusMine=M.homeIsMe?0.0035:-0.0015;
- let pMe=clamp(0.036+(myAtt-opDef)*0.0012+(myAtt-opAtt)*0.0004+homeBonusMine,0.016,0.062)*(1+(tac.tempo-1)*0.12+Math.max(0,tac.mental)*0.07);
- let pOp=clamp(0.036+(opAtt-myDef)*0.0012+(opAtt-myAtt)*0.0004-homeBonusMine,0.016,0.062)*(1+(tac.tempo-1)*0.08);
+ const styleMe=tac.atstyle==='direct'?1.055:tac.atstyle==='poss'?0.965:tac.atstyle==='cross'?1.015:1;
+ const styleOp=M.opTac&&M.opTac.atstyle==='direct'?1.035:M.opTac&&M.opTac.atstyle==='poss'?0.975:1;
+ const pressMe=tac.press===2?1.035:tac.press===0?0.985:1;
+ const pressOp=M.opTac&&M.opTac.press===2?1.03:M.opTac&&M.opTac.press===0?0.985:1;
+ let pMe=clamp(0.036+(myAtt-opDef)*0.0012+(myAtt-opAtt)*0.0004+homeBonusMine,0.016,0.062)*(1+(tac.tempo-1)*0.12+Math.max(0,tac.mental)*0.07)*styleMe*pressOp;
+ let pOp=clamp(0.036+(opAtt-myDef)*0.0012+(opAtt-myAtt)*0.0004-homeBonusMine,0.016,0.062)*(1+((M.opTac&&M.opTac.tempo||1)-1)*0.08)*styleOp*pressMe;
  const roll=Math.random();
  if(roll<pMe)fastChance('me');else if(roll<pMe+pOp)fastChance('opp');
  const pp=clamp(0.5+(M.myStr.effMid-M.opStr.effMid)*0.012+ (M.mom||0)*0.0008,0.3,0.7);
@@ -3361,12 +3381,12 @@ function finishMatch(){
      pensTxt=myResC==='win'?' ـ برد در ضربات پنالتی':' ـ باخت در ضربات پنالتی';
    }
    myTeam().players.forEach(p=>{if(M.myXI.includes(p))p.morale=clamp(p.morale+(myResC==='win'?5:myResC==='loss'?-4:1),0,100)});
+   const oppNameC=teamById(fx.home===S.myTeamId?fx.away:fx.home).name;
    (S.cupHistory=S.cupHistory||[]).push({season:S.season,stage:CUP_STAGE_NAMES[fx.stage],opp:oppNameC,res:myResC==='win'?'برد':myResC==='loss'?'باخت':'مساوی',score:`${fa(fx.hg)} - ${fa(fx.ag)}`});
    const fansBeforeC=S.fans||55;
    S.fans=clamp((S.fans||55)+(myResC==='win'?3:-2),0,100);
    const gateC=rnd(3,7)+(myResC==='win'?2:0);S.budget+=gateC;
    const wagesC=Math.round(myTeam().players.reduce((a,p)=>a+p.rating,0)*0.0025);S.budget-=wagesC;S.totalWages=(S.totalWages||0)+wagesC;
-   const oppNameC=teamById(fx.home===S.myTeamId?fx.away:fx.home).name;
    if(myResC==='win'){
      S.cup.stage++;S.cup.oppId=null;S.cup.oppForStage=null;
      if(S.cup.stage>=3){S.trophies=(S.trophies||0)+1;S.cupTitles=(S.cupTitles||0)+1;addNews(`🏆🏆 قهرمانی در جام حذفی ایران! ${myTeam().name} جام رو بالای سر برد (${fa(fx.hg)} ـ ${fa(fx.ag)} برابر ${oppNameC})!`);confettiBurst(160)}
