@@ -2874,11 +2874,15 @@ function doFoul(fouler,victim){
    else addComm(`🟨 کارت زرد برای ${fouler.p.name}.`,'chance',M.minute);
    sndWhistle(1);
  }
- const att=attDir(victim.team);
- const prog=att>0?(victim.x-50)/50:(50-victim.x)/50;
- if(prog>0.45)stageFreeKick(victim.team,{x:victim.x,y:victim.y});
- else if(prog<-0.55)stagePenalty(victim.team);
- else gainPossession(victim,victim.team);
+ // خطا داخل محوطه جریمه حریف باید پنالتی باشد؛ سایر خطاها ضربه آزاد می‌شوند.
+ const gx=goalXAtt(victim.team);
+ const inPenaltyArea=Math.abs(gx-victim.x)<=17&&victim.y>=30&&victim.y<=70;
+ if(inPenaltyArea){
+   addComm('🚨 خطا داخل محوطه جریمه؛ پنالتی اعلام شد!','chance',M.minute);
+   stagePenalty(victim.team);
+ }else{
+   stageFreeKick(victim.team,{x:victim.x,y:victim.y});
+ }
 }
 function engineDecision(){
  if(!M||M.phase!=='play'||M.ballMode!=='carrier'||!M.carrier||M.carrier.sentOff)return;
@@ -2990,9 +2994,23 @@ function stageFreeKick(side,spot){
  addComm(`🎯 ضربهٔ ایستگاهی برای ${side==='me'?myTeam().name:oppNameOf()}! دیوار دفاعی بسته شد...`,'chance',M.minute);
 }
 function deliverFK(){
+ const taker=M.fkTaker,side=M.fkSide;
  M.phase='play';
- if(M.fkTaker&&!M.fkTaker.sentOff)shootNet(M.fkTaker,null,false,null);
- else M.ballMode='loose';
+ if(!taker||taker.sentOff){M.ballMode='loose';return}
+ const gx=goalXAtt(side),dGoal=Math.hypot(gx-taker.x,50-taker.y);
+ const wide=taker.y<22||taker.y>78;
+ // ضربه آزاد نزدیک دروازه می‌تواند مستقیم زده شود؛ از فاصله دورتر ارسال یا پاس انجام می‌شود.
+ if(dGoal<=31){
+   shootNet(taker,null,false,null);
+ }else if(wide&&dGoal<48){
+   cross(taker);
+   addComm(`📨 ارسال از ضربه آزاد توسط ${taker.p.name}.`,'chance',M.minute);
+ }else{
+   const mates=entsOf(side).filter(e=>e!==taker&&!e.sentOff&&e.p.pos!=='GK');
+   const target=mates.sort((a,b)=>(Math.hypot(gx-a.x,50-a.y)-Math.hypot(gx-b.x,50-b.y)))[0];
+   if(target){passBall(taker,target,{x:target.x,y:target.y});addComm(`🎯 ضربه آزاد کوتاه و برنامه‌ریزی‌شده برای ${target.p.name}.`,'chance',M.minute)}
+   else M.ballMode='loose';
+ }
 }
 function stagePenalty(side){
  if(!M||M.finished)return;
